@@ -179,7 +179,7 @@ function home(){
       <p>A few new rings each month. Text <b>NEXT</b> to <span class="nw">${PHONE}</span> and you'll hear about them before anyone else.</p>
       <a class="btn ghost" href="sms:${SMS}?&body=NEXT">Text NEXT</a>
     </div></section>`;
-  document.title = "Mabuhay — Signature Rings";
+  document.title = "Mabuhay · Signature Rings";
 }
 
 function piece(p){
@@ -234,7 +234,7 @@ function piece(p){
     catch(e){ $("#copied").textContent = "Text " + PHONE + ": " + msg; }
   });
   document.body.classList.toggle("has-stick", p.status !== "sold");
-  document.title = p.name + " — Mabuhay";
+  document.title = p.name + " · Mabuhay";
   window.scrollTo(0, 0);
 }
 
