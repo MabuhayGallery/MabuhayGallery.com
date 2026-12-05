@@ -15,7 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
@@ -33,13 +34,19 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px)}
 .preview{background:var(--note-bg);color:var(--note);font-size:14px;padding:9px 0}
-header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--rule)}
-.mark{font-family:var(--display);font-size:26px;text-decoration:none;letter-spacing:.02em}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--rule)}
+.mark{display:inline-flex;align-items:center;gap:14px;font-family:var(--display);font-size:26px;text-decoration:none;letter-spacing:.02em}
+.mark img{width:auto;height:46px}
+@media(max-width:760px){.mark{gap:11px;font-size:24px}.mark img{height:38px}}
 .where{color:var(--soft);font-size:14px}
 .intro{padding-block:clamp(32px,6vw,64px) clamp(20px,3vw,32px)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
 .intro p{color:var(--soft);font-size:clamp(17px,2vw,19px);max-width:38em;margin:0}
 .intro p b{color:var(--ink);font-weight:500}
+.intro.lead{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,64px)}
+.cloth{flex:none;width:clamp(170px,19vw,220px);margin:0;border:1px solid var(--rule);padding:7px;background:var(--panel)}
+.cloth img{width:100%;height:auto;aspect-ratio:1}
+@media(max-width:760px){.cloth{display:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 26px;padding-bottom:clamp(40px,6vw,72px)}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .ph{aspect-ratio:3/4;background:var(--panel);overflow:hidden;border:1px solid var(--rule)}
@@ -113,7 +120,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </head>
 <body>
 <header><div class="wrap">
-  <a class="mark" href="#">Mabuhay</a>
+  <a class="mark" href="#"><img src="img/brand/mark-cloth-96.png" width="94" height="96" alt="">Mabuhay</a>
   <span class="where">Gallery on Elk Avenue, Crested Butte</span>
 </div></header>
 <main id="view"><div class="wrap intro"><p>Loading the collection…</p></div></main>
@@ -152,9 +159,12 @@ function home(){
       ${p.status === "hold" ? `<span class="tag">On hold</span>` : ""}
     </a>`;
   $("#view").innerHTML = `
-    <div class="wrap intro">
-      <h1>Signature rings, one of each.</h1>
-      <p><b>${avail.length} handmade rings by Gigs, chosen for the gallery.</b> Each exists once. When a ring sells, it moves to the archive below and is not made again.</p>
+    <div class="wrap intro lead">
+      <div>
+        <h1>Signature rings, one of each.</h1>
+        <p><b>${avail.length} handmade rings by Gigs, chosen for the gallery.</b> Each exists once. When a ring sells, it moves to the archive below and is not made again.</p>
+      </div>
+      <figure class="cloth"><picture><source srcset="img/brand/logo-batik-480.webp" type="image/webp"><img src="img/brand/logo-batik-480.jpg" width="480" height="480" alt="The Mabuhay mark, painted by hand"></picture></figure>
     </div>
     <div class="wrap grid">${avail.map(card).join("")}</div>
     ${sold.length ? `<div class="wrap"><h2 class="intro" style="font-family:var(--display);font-weight:400;font-size:28px;padding:0 0 18px">Past pieces</h2><div class="grid">${sold.map(card).join("")}</div></div>` : ""}
