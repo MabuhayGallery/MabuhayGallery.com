@@ -43,10 +43,6 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8
 h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
 .intro p{color:var(--soft);font-size:clamp(17px,2vw,19px);max-width:38em;margin:0}
 .intro p b{color:var(--ink);font-weight:500}
-.intro.lead{display:flex;align-items:center;justify-content:space-between;gap:clamp(28px,5vw,64px)}
-.cloth{flex:none;width:clamp(170px,19vw,220px);margin:0;border:1px solid var(--rule);padding:7px;background:var(--panel)}
-.cloth img{width:100%;height:auto;aspect-ratio:1}
-@media(max-width:760px){.cloth{display:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 26px;padding-bottom:clamp(40px,6vw,72px)}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .ph{aspect-ratio:3/4;background:var(--panel);overflow:hidden;border:1px solid var(--rule)}
@@ -159,12 +155,9 @@ function home(){
       ${p.status === "hold" ? `<span class="tag">On hold</span>` : ""}
     </a>`;
   $("#view").innerHTML = `
-    <div class="wrap intro lead">
-      <div>
-        <h1>Signature rings, one of each.</h1>
-        <p><b>${avail.length} handmade rings by Gigs, chosen for the gallery.</b> Each exists once. When a ring sells, it moves to the archive below and is not made again.</p>
-      </div>
-      <figure class="cloth"><picture><source srcset="img/brand/logo-batik-480.webp" type="image/webp"><img src="img/brand/logo-batik-480.jpg" width="480" height="480" alt="The Mabuhay mark, painted by hand"></picture></figure>
+    <div class="wrap intro">
+      <h1>Signature rings, one of each.</h1>
+      <p><b>${avail.length} handmade rings by Gigs, chosen for the gallery.</b> Each exists once. When a ring sells, it moves to the archive below and is not made again.</p>
     </div>
     <div class="wrap grid">${avail.map(card).join("")}</div>
     ${sold.length ? `<div class="wrap"><h2 class="intro" style="font-family:var(--display);font-weight:400;font-size:28px;padding:0 0 18px">Past pieces</h2><div class="grid">${sold.map(card).join("")}</div></div>` : ""}
