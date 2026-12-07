@@ -12,6 +12,10 @@ It writes:
 
 Plain Python, no add-ons. Shipping and the page style come from this file and
 index.html; prices and words come only from pieces.json.
+
+Free shipping is for rings only. Everything in feed.xml today is a ring and
+carries shipping_label "rings". Before any non-ring piece goes into the feed,
+give it its own shipping_label and a paid shipping policy in Merchant Center.
 """
 import html, json, re, pathlib, datetime
 
@@ -198,6 +202,7 @@ def feed(pieces):
     <g:availability>{availability(p)}</g:availability>
     <g:price>{p['price']:.2f} USD</g:price>
     <g:condition>new</g:condition>
+    <g:shipping_label>rings</g:shipping_label>
     <g:shipping><g:country>US</g:country><g:service>USPS Priority Mail, insured, signature</g:service><g:price>0.00 USD</g:price><g:min_handling_time>1</g:min_handling_time><g:max_handling_time>2</g:max_handling_time><g:min_transit_time>1</g:min_transit_time><g:max_transit_time>3</g:max_transit_time></g:shipping>
     <g:brand>{esc(p.get('designer') or 'Mabuhay')}</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
