@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 POLICY = {
     "returns": "Full refund within 14 days.",
     "resize": "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price.",
-    "ship": "Every ring ships fully insured.",
+    "ship": "Free shipping: USPS Priority Mail, insured for the full price, signature on delivery.",
     "pay": "Pay by secure invoice sent by text (card or Apple Pay), or in the gallery.",
 }
 RETURN_DAYS = 14
@@ -57,6 +57,16 @@ def product_ld(p):
         "availability": "https://schema.org/" + ("InStock" if availability(p) == "in_stock" else ("SoldOut" if p["status"] == "sold" else "OutOfStock")),
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {"@type": "Organization", "name": "Mabuhay Gallery"},
+        "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {"@type": "MonetaryAmount", "value": "0.00", "currency": "USD"},
+            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+                "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+            },
+        },
         "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "US",
@@ -188,6 +198,7 @@ def feed(pieces):
     <g:availability>{availability(p)}</g:availability>
     <g:price>{p['price']:.2f} USD</g:price>
     <g:condition>new</g:condition>
+    <g:shipping><g:country>US</g:country><g:service>USPS Priority Mail, insured, signature</g:service><g:price>0.00 USD</g:price><g:min_handling_time>1</g:min_handling_time><g:max_handling_time>2</g:max_handling_time><g:min_transit_time>1</g:min_transit_time><g:max_transit_time>3</g:max_transit_time></g:shipping>
     <g:brand>{esc(p.get('designer') or 'Mabuhay')}</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>200</g:google_product_category>
