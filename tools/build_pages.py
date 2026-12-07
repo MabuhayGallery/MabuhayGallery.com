@@ -76,7 +76,8 @@ def product_ld(p):
             "applicableCountry": "US",
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
             "merchantReturnDays": RETURN_DAYS,
-            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnMethod": ["https://schema.org/ReturnByMail", "https://schema.org/ReturnInStore"],
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
         },
     }
     return {
@@ -229,7 +230,7 @@ def feed(pieces):
 
 def policies_page(style):
     items = [
-        ("Returns", "Full refund within 14 days of delivery. Text or call us to start a return."),
+        ("Returns", "Full refund within 14 days of delivery. Text or call us to start a return, then bring the piece to the gallery or mail it back. Return shipping is yours to arrange and pay; please send it insured. No restocking fee. Your refund goes out within 5 days of the piece reaching us."),
         ("Shipping", "Rings ship free within the United States by USPS Priority Mail, insured for the full price, with a signature on delivery. They usually arrive in 1 to 3 days after we pack them. We confirm your address by text before shipping."),
         ("Holds", "Text us about a piece and we hold it for 48 hours while you decide."),
         ("Payment", "A secure Square invoice sent by text (card or Apple Pay), or in the gallery."),
