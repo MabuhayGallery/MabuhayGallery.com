@@ -26,7 +26,8 @@
    IDEA: the site is a printed catalogue of the house: plates, each with a museum label beneath.
    PICTURE: Jade's photos as plates, centred, with wide margins.
    COLOUR and TYPE: logo cloth ground, ink, terracotta only in the mark and ornaments; Marcellus for names, EB Garamond for the rest.
-   LAYOUT: one centred column of plates; each ring opens to its own page. */
+   LAYOUT: one centred column of plates; each ring opens to its own page.
+   Ring pages live in rings/<id>/ and are built from pieces.json by tools/build_pages.py (which copies this style block). */
 :root{--bg:#F6EFDE;--ink:#1A1713;--soft:#6B6155;--rule:#D9CCAD;--terra:#A4553F;
   --display:"Marcellus",Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -136,14 +137,6 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px
 <script>
 {
 const PHONE = "970-901-1618", SMS = "+19709011618";
-/* Store policies, in one place. */
-const POLICY = {
-  hold:    "We hold a ring for 48 hours while you decide.",
-  pay:     "Pay by secure invoice sent by text (card or Apple Pay), or in the gallery.",
-  ship:    "Every ring ships fully insured.",
-  returns: "Full refund within 14 days.",
-  resize:  "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price."
-};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => "$" + Number(n).toLocaleString("en-US");
@@ -160,8 +153,8 @@ const MAST = `<div class="col mast">
 function ringCard(p){
   const sold = p.status === "sold", hold = p.status === "hold";
   return `<div class="ring ${sold ? "sold" : ""}">
-    <a class="im" href="#${esc(p.id)}"><img src="${esc(p.photos[0])}" alt="${esc(p.name)} ring" loading="lazy"></a>
-    <a class="t" href="#${esc(p.id)}">${esc(p.name)}</a>
+    <a class="im" href="rings/${esc(p.id)}/"><img src="${esc(p.photos[0])}" alt="${esc(p.name)} ring" loading="lazy"></a>
+    <a class="t" href="rings/${esc(p.id)}/">${esc(p.name)}</a>
     <div class="m"><span>Size ${esc(p.size)}</span><b>${sold ? "Sold" : money(p.price)}</b></div>
     ${sold ? "" : hold ? `<span class="ask tag">On hold</span>` : `<a class="ask" href="${smsLink(holdMsg(p))}">Text to hold</a>`}
   </div>`;
@@ -210,57 +203,10 @@ function home(){
   document.title = "Mabuhay · Jewelry, minerals and antiques · Crested Butte";
 }
 
-function piece(p){
-  const row = (k, v) => v && v !== "None" ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
-  const pair = p.pair && PIECES.find(x => x.id === p.pair);
-  const sold = p.status === "sold", hold = p.status === "hold";
-  const msg = holdMsg(p), sms = smsLink(msg);
-  $("#view").innerHTML = `
-    <div class="col mast small"><a href="#"><img src="img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
-    <div class="col" style="max-width:1000px"><a class="back" href="#rings">← Signature rings</a></div>
-    <div class="pc">
-      <div>
-        <img class="main" id="main" src="${esc(p.photos[0])}" alt="${esc(p.name)} ring">
-        ${p.photos.length > 1 ? `<div class="thumbs">${p.photos.map((s,i) => `<button type="button" data-i="${i}" aria-current="${i===0}" aria-label="Photo ${i+1}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>` : ""}
-      </div>
-      <div>
-        <h1>${esc(p.name)}</h1>
-        <p class="price">${sold ? "Sold" : `${money(p.price)} <small>plus sales tax</small>`}</p>
-        <p class="status">${hold ? "On hold" : sold ? "Sold" : "One of one"}</p>
-        <p class="desc">${esc(p.description)}</p>
-        <dl>${row("Size", p.size)}${row("Stone", p.stone)}${row("Accents", p.accents)}${row("Setting", p.setting)}${row("Designer", p.designer)}</dl>
-        ${sold ? "" : `<div class="holdbox">
-          <p>Text us and we'll hold it for 48 hours while we talk about fit and the stone.</p>
-          <a class="btn" href="${sms}">Text to hold</a><button class="copy" type="button" id="copy">Copy message</button>
-          <div class="copied" id="copied" aria-live="polite"></div>
-          <p style="margin-top:6px">Or call <span class="nw">${PHONE}</span>. Not sure you're a size ${esc(p.size)}? We'll help you measure.</p>
-        </div>`}
-        <ul class="fine">
-          <li>${POLICY.returns}</li><li>${POLICY.resize}</li><li>${POLICY.ship}</li><li>${POLICY.pay}</li>
-          <li>On view at the gallery, 404 Elk Avenue, Crested Butte.</li>
-        </ul>
-        ${pair ? `<p class="pair">Its counterpart: <a href="#${esc(pair.id)}">${esc(pair.name)}</a>, ${money(pair.price)}.</p>` : ""}
-        ${sold ? "" : `<div class="stick"><span><b>${money(p.price)}</b> · Size ${esc(p.size)}</span><a class="btn" href="${sms}">Text to hold</a></div>`}
-      </div>
-    </div>`;
-  document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {
-    $("#main").src = p.photos[+b.dataset.i];
-    document.querySelectorAll(".thumbs button").forEach(x => x.setAttribute("aria-current", x === b));
-  }));
-  const c = $("#copy");
-  if (c) c.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(msg + " (text to " + PHONE + ")"); $("#copied").textContent = "Copied. Paste it into a text to " + PHONE + "."; }
-    catch(e){ $("#copied").textContent = "Text " + PHONE + ": " + msg; }
-  });
-  document.body.classList.toggle("has-stick", !sold);
-  document.title = p.name + " · Mabuhay";
-  window.scrollTo(0, 0);
-}
-
 function route(){
   const id = location.hash.slice(1);
   const p = PIECES.find(x => x.id === id);
-  if (p) return piece(p);
+  if (p) return location.replace("rings/" + p.id + "/"); /* old #ring links go to the ring's own page */
   home();
   if (id){ const t = document.getElementById(id); if (t) t.scrollIntoView(); }
   else window.scrollTo(0, 0);

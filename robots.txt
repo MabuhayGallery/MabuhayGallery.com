@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mabuhaygallery.com/sitemap.xml
