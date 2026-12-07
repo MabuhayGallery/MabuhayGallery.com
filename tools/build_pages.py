@@ -25,7 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Store policies. Keep in step with the hub's knowledge/policies.md and index.html.
 POLICY = {
-    "returns": "Full refund within 14 days.",
+    "returns": "Full refund or exchange within 14 days of delivery.",
     "resize": "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price.",
     "ship": "Free shipping: USPS Priority Mail, insured for the full price, signature on delivery.",
     "pay": "Pay by secure invoice sent by text (card or Apple Pay), or in the gallery.",
@@ -231,6 +231,7 @@ def feed(pieces):
 def policies_page(style):
     items = [
         ("Returns", "Full refund within 14 days of delivery. Text or call us to start a return, then bring the piece to the gallery or mail it back. Return shipping is yours to arrange and pay; please send it insured. No restocking fee. Your refund goes out within 5 days of the piece reaching us."),
+        ("Exchanges", "Welcome within the same 14 days, for any piece in the gallery or on the site, on the same terms as a return."),
         ("Shipping", "Rings ship free within the United States by USPS Priority Mail, insured for the full price, with a signature on delivery. They usually arrive in 1 to 3 days after we pack them. We confirm your address by text before shipping."),
         ("Holds", "Text us about a piece and we hold it for 48 hours while you decide."),
         ("Payment", "A secure Square invoice sent by text (card or Apple Pay), or in the gallery."),
