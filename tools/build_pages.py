@@ -170,7 +170,8 @@ def page(p, by_id, style):
 </main>
 <footer>
   Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
-  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>
 </footer>
 <script>
 document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {{
@@ -264,13 +265,14 @@ def policies_page(style):
     <div class="pc" style="display:block;padding:0 0 80px">
       <h1>Shipping and returns</h1>
       <dl>{body}</dl>
-      <p class="desc">Questions: text or call <a class="nw" href="tel:+19709011618">{PHONE}</a>.</p>
+      <p class="desc">Questions: text or call <a class="nw" href="tel:+19709011618">{PHONE}</a>, or email <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>.</p>
     </div>
   </div>
 </main>
 <footer>
   Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
-  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>
 </footer>
 </body>
 </html>
