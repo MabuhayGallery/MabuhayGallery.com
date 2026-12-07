@@ -160,6 +160,7 @@ def page(p, by_id, style):
         <ul class="fine">
           <li>{POLICY['returns']}</li><li>{POLICY['resize']}</li><li>{POLICY['ship']}</li><li>{POLICY['pay']}</li>
           <li>On view at the gallery, 404 Elk Avenue, Crested Butte.</li>
+          <li><a class="ask" href="/policies/" style="margin:0">Shipping and returns</a></li>
         </ul>
         {pair_html}
         {stick}
@@ -226,6 +227,54 @@ def feed(pieces):
 """
 
 
+def policies_page(style):
+    items = [
+        ("Returns", "Full refund within 14 days of delivery. Text or call us to start a return."),
+        ("Shipping", "Rings ship free within the United States by USPS Priority Mail, insured for the full price, with a signature on delivery. They usually arrive in 1 to 3 days after we pack them. We confirm your address by text before shipping."),
+        ("Holds", "Text us about a piece and we hold it for 48 hours while you decide."),
+        ("Payment", "A secure Square invoice sent by text (card or Apple Pay), or in the gallery."),
+        ("Sales tax", "Colorado sales include Crested Butte sales tax (9.4%). No sales tax on rings shipped out of state."),
+        ("Resizing", "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price."),
+        ("Seeing a piece", "Every ring is on view at the gallery, 404 Elk Avenue, Crested Butte, until it sells."),
+    ]
+    body = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in items)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipping and returns · Mabuhay · Crested Butte</title>
+<meta name="description" content="Mabuhay Gallery shipping and returns: free insured shipping on rings, full refund within 14 days.">
+<link rel="canonical" href="{SITE}/policies/">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>{style}</style>
+</head>
+<body>
+<main>
+  <div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+  <div class="col" style="max-width:760px">
+    <a class="back" href="/">← Mabuhay</a>
+    <div class="pc" style="display:block;padding:0 0 80px">
+      <h1>Shipping and returns</h1>
+      <dl>{body}</dl>
+      <p class="desc">Questions: text or call <a class="nw" href="tel:+19709011618">{PHONE}</a>.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a>
+</footer>
+</body>
+</html>
+"""
+
+
 def main():
     pieces = json.loads((ROOT / "pieces.json").read_text())
     by_id = {p["id"]: p for p in pieces}
@@ -241,9 +290,11 @@ def main():
         if d.is_dir() and d.name not in keep:
             (d / "index.html").unlink(missing_ok=True)
             d.rmdir()
+    (ROOT / "policies").mkdir(exist_ok=True)
+    (ROOT / "policies" / "index.html").write_text(policies_page(style))
     (ROOT / "feed.xml").write_text(feed(pieces))
     today = datetime.date.today().isoformat()
-    urls = [f"{SITE}/"] + [url_of(p) for p in pieces]
+    urls = [f"{SITE}/", f"{SITE}/policies/"] + [url_of(p) for p in pieces]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
