@@ -28,9 +28,18 @@ POLICY = {
     "returns": "Full refund or exchange within 14 days of delivery.",
     "resize": "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price.",
     "ship": "Free shipping: USPS Priority Mail, insured for the full price, signature on delivery.",
-    "pay": "Pay by secure invoice sent by text (card or Apple Pay), or in the gallery.",
+    "pay": "Pay by secure Square checkout or invoice (card, Apple Pay or Google Pay), or in the gallery.",
 }
 RETURN_DAYS = 14
+
+# One footer on every page: the business's name, address, phone, email, and the
+# policy pages. Google checks these when it decides whether a shop is real.
+FOOTER = f"""<footer>
+  Mabuhay Gallery · 404 Elk Avenue, Crested Butte, Colorado 81224<br>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
+  <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
+</footer>"""
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 money = lambda n: "${:,}".format(int(n))
@@ -106,13 +115,23 @@ def page(p, by_id, style):
         thumbs = '<div class="thumbs">' + "".join(
             f'<button type="button" data-src="/{esc(s)}" aria-current="{str(i == 0).lower()}" aria-label="Photo {i+1}"><img src="/{esc(s)}" alt=""></button>'
             for i, s in enumerate(photos)) + "</div>"
+    # "buy" in pieces.json is the ring's Square checkout link. Without one, the page
+    # offers text to hold only (Google needs a way to buy online to list the ring).
+    buy = p.get("buy") if p["status"] == "available" else None
+    if buy:
+        action = f"""<a class="btn" href="{esc(buy)}">Buy now</a>
+          <p style="margin:12px 0 14px">Secure checkout by Square: card, Apple Pay or Google Pay. Ships free in the US, insured.</p>
+          <p>Or text us and we'll hold it for 48 hours while we talk about fit and the stone.</p>
+          <a class="ask" href="{esc(sms)}" style="margin:0">Text to hold</a><button class="copy" type="button" id="copy" data-msg="{esc(msg)}">Copy message</button>"""
+    else:
+        action = f"""<p>Text us and we'll hold it for 48 hours while we talk about fit and the stone.</p>
+          <a class="btn" href="{esc(sms)}">Text to hold</a><button class="copy" type="button" id="copy" data-msg="{esc(msg)}">Copy message</button>"""
     holdbox = "" if sold else f"""<div class="holdbox">
-          <p>Text us and we'll hold it for 48 hours while we talk about fit and the stone.</p>
-          <a class="btn" href="{esc(sms)}">Text to hold</a><button class="copy" type="button" id="copy" data-msg="{esc(msg)}">Copy message</button>
+          {action}
           <div class="copied" id="copied" aria-live="polite"></div>
           <p style="margin-top:6px">Or call <span class="nw">{PHONE}</span>. Not sure you're a size {esc(p['size'])}? We'll help you measure.</p>
         </div>"""
-    stick = "" if sold else f'<div class="stick"><span><b>{money(p["price"])}</b> · Size {esc(p["size"])}</span><a class="btn" href="{esc(sms)}">Text to hold</a></div>'
+    stick = "" if sold else f'<div class="stick"><span><b>{money(p["price"])}</b> · Size {esc(p["size"])}</span><a class="btn" href="{esc(buy or sms)}">{"Buy now" if buy else "Text to hold"}</a></div>'
     pair_html = f'<p class="pair">Its counterpart: <a href="/rings/{esc(pair["id"])}/">{esc(pair["name"])}</a>, {money(pair["price"])}.</p>' if pair else ""
     title = f"{p['name']} ring · Mabuhay · Crested Butte"
     desc = f"{p['name']} ring by {p.get('designer','')}, size {p['size']}, {money(p['price'])}. {p.get('short','')}. One of one, at Mabuhay, 404 Elk Avenue, Crested Butte."
@@ -168,11 +187,7 @@ def page(p, by_id, style):
       </div>
     </div>
 </main>
-<footer>
-  Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
-  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
-  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>
-</footer>
+{FOOTER}
 <script>
 document.querySelectorAll(".thumbs button").forEach(b => b.addEventListener("click", () => {{
   document.getElementById("main").src = b.dataset.src;
@@ -234,8 +249,9 @@ def policies_page(style):
         ("Returns", "Full refund within 14 days of delivery. Text or call us to start a return, then bring the piece to the gallery or mail it back. Return shipping is yours to arrange and pay; please send it insured. No restocking fee. Your refund goes out within 5 days of the piece reaching us."),
         ("Exchanges", "Welcome within the same 14 days, for any piece in the gallery or on the site, on the same terms as a return."),
         ("Shipping", "Rings ship free within the United States by USPS Priority Mail, insured for the full price, with a signature on delivery. They usually arrive in 1 to 3 days after we pack them. We confirm your address by text before shipping."),
+        ("Ordering", "Every piece on this site is in the gallery. Buy a ring online with the Buy now button on its page, or text us its name and we hold it for 48 hours and send a secure invoice. The price shown is the price you pay; rings ship free, and the only addition is sales tax where it applies."),
         ("Holds", "Text us about a piece and we hold it for 48 hours while you decide."),
-        ("Payment", "A secure Square invoice sent by text (card or Apple Pay), or in the gallery."),
+        ("Payment", "Secure checkout and invoices by Square: credit or debit card, Apple Pay or Google Pay. Or pay in the gallery. We never see or keep your card number."),
         ("Sales tax", "Colorado sales include Crested Butte sales tax (9.4%). No sales tax on rings shipped out of state."),
         ("Resizing", "Gigs rings usually can't be resized. If a band can be, we take the resizing cost off the price."),
         ("Seeing a piece", "Every ring is on view at the gallery, 404 Elk Avenue, Crested Butte, until it sells."),
@@ -269,14 +285,92 @@ def policies_page(style):
     </div>
   </div>
 </main>
-<footer>
-  Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
-  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
-  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>
-</footer>
+{FOOTER}
 </body>
 </html>
 """
+
+
+def simple_page(style, path, title, desc, inner, head_extra=""):
+    """A plain text page in the site's style (about, privacy)."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} · Mabuhay Gallery · Crested Butte</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}/{path}/">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+{head_extra}
+<style>{style}</style>
+</head>
+<body>
+<main>
+  <div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+  <div class="col" style="max-width:760px">
+    <a class="back" href="/">← Mabuhay</a>
+    <div class="pc" style="display:block;padding:0 0 80px">
+      <h1>{esc(title)}</h1>
+      {inner}
+    </div>
+  </div>
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+
+
+# Business identity, as Google Business Profile and Merchant Center should show it.
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    "name": "Mabuhay Gallery",
+    "url": SITE + "/",
+    "logo": SITE + "/img/brand/mark-ink.png",
+    "image": SITE + "/img/site/house-summer.jpg",
+    "telephone": "+1-970-901-1618",
+    "email": "contact@mabuhaygallery.com",
+    "address": {"@type": "PostalAddress", "streetAddress": "404 Elk Avenue", "addressLocality": "Crested Butte",
+                "addressRegion": "CO", "postalCode": "81224", "addressCountry": "US"},
+    "openingHours": "Mo-Su 11:00-19:00",
+}
+
+
+def about_page(style):
+    dl = lambda rows: "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+    inner = f"""<p class="desc">Mabuhay Gallery is a shop in a historic house at 404 Elk Avenue, on the main street of Crested Butte, Colorado. We sell jewelry, minerals, Southeast Asian antiques and clothing made in Thailand. Everything on this site is in the gallery, and you can see it there until it sells.</p>
+      <p class="desc">The signature rings are made one at a time by Gigs, a designer in Bangkok with her own silversmiths. They are sterling silver with 18k gold plating and natural stones. We have carried her work for about six years.</p>
+      {dl([
+        ("Address", "404 Elk Avenue, Crested Butte, Colorado 81224"),
+        ("Hours", "Open daily, 11 to 7"),
+        ("Phone and text", f'<a class="nw" href="tel:+19709011618">{PHONE}</a>'),
+        ("Email", '<a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a>'),
+        ("Buying online", 'Buy a ring on its page, or text us to hold it and we send a secure Square invoice. Rings ship free in the US from the Crested Butte post office. <a href="/policies/" style="border-bottom:1px solid var(--rule)">Shipping and returns</a>'),
+      ])}"""
+    ld = '<script type="application/ld+json">' + json.dumps(BUSINESS, ensure_ascii=False) + "</script>"
+    return simple_page(style, "about", "About Mabuhay Gallery",
+                       "Mabuhay Gallery, 404 Elk Avenue, Crested Butte, Colorado: jewelry, minerals, antiques and clothing. Phone 970-901-1618.",
+                       inner, ld)
+
+
+def privacy_page(style):
+    rows = [
+        ("What we keep", "Only what you give us to buy or ask about a piece: your name, phone number, email and shipping address."),
+        ("Payments", "Card payments are handled by Square. We never see or keep your full card number."),
+        ("How we use it", "To answer you, complete and ship your order, and handle a return. If you sign up for our letters, to send them; every letter has a way to stop them."),
+        ("Who sees it", "Square (payments and invoices) and the US Postal Service or our label service (shipping). We never sell or trade your details."),
+        ("This site", "No ads, no tracking cookies and no accounts."),
+        ("Your choice", "Ask us to show or delete what we hold about you at contact@mabuhaygallery.com or 970-901-1618."),
+    ]
+    inner = "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
+    return simple_page(style, "privacy", "Privacy", "How Mabuhay Gallery handles your details.", inner)
 
 
 def main():
@@ -296,9 +390,12 @@ def main():
             d.rmdir()
     (ROOT / "policies").mkdir(exist_ok=True)
     (ROOT / "policies" / "index.html").write_text(policies_page(style))
+    for name, build in (("about", about_page), ("privacy", privacy_page)):
+        (ROOT / name).mkdir(exist_ok=True)
+        (ROOT / name / "index.html").write_text(build(style))
     (ROOT / "feed.xml").write_text(feed(pieces))
     today = datetime.date.today().isoformat()
-    urls = [f"{SITE}/", f"{SITE}/policies/"] + [url_of(p) for p in pieces]
+    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)

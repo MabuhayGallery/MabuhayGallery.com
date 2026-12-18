@@ -114,6 +114,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
 .stick{display:none}
 
 footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px;line-height:1.9}
+footer a[href^="/"]{border-bottom:1px solid var(--rule)}
 @media(max-width:760px){
   .pc{grid-template-columns:1fr}
   body.has-stick{padding-bottom:76px}
@@ -130,10 +131,10 @@ footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px
 <main id="view"><div class="col mast"><img src="img/brand/mark-ink.png" alt=""><div class="name">Mabuhay</div></div></main>
 
 <footer>
-  Mabuhay · 404 Elk Avenue, Crested Butte, Colorado<br>
+  Mabuhay Gallery · 404 Elk Avenue, Crested Butte, Colorado 81224<br>
   Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">970-901-1618</a><br>
   <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
-  <a href="/policies/" style="border-bottom:1px solid var(--rule)">Shipping and returns</a>
+  <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
 </footer>
 
 <script>
@@ -199,7 +200,7 @@ function home(){
     </section>
     <section class="col close" style="padding-top:0">
       <p class="big">Buying from afar</p>
-      <p>Text the name of a piece to <span class="nw">${PHONE}</span>. We hold it for 48 hours, send a secure invoice, and ship it free by USPS Priority Mail, insured, with a signature on delivery. Returns within 14 days.</p>
+      <p>Buy a ring on its own page, or text the name of a piece to <span class="nw">${PHONE}</span> and we hold it for 48 hours and send a secure invoice. Rings ship free by USPS Priority Mail, insured, with a signature on delivery. Returns within 14 days.</p>
       <p><a class="ask" href="sms:${SMS}?&body=NEXT">Text NEXT to see new pieces first</a></p>
     </section>`;
   document.title = "Mabuhay · Jewelry, minerals and antiques · Crested Butte";
