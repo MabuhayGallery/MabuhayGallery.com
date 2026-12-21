@@ -1,0 +1,15 @@
+{
+  "note": "PREVIEW SAMPLE. Replace with the real designs, prices and counts from the web drawer before launch.",
+  "set_size": 3,
+  "set_off": 10,
+  "designs": [
+    {"id": "band-a", "name": "Sample band A", "price": 36, "width_mm": 3, "photo": "", "sizes": {"5": 1, "6": 1, "7": 2, "8": 1, "9": 0, "10": 1}},
+    {"id": "band-b", "name": "Sample band B", "price": 36, "width_mm": 2, "photo": "", "sizes": {"5": 0, "6": 1, "7": 1, "8": 1, "9": 1, "10": 0}},
+    {"id": "band-c", "name": "Sample band C", "price": 36, "width_mm": 4, "photo": "", "sizes": {"5": 1, "6": 1, "7": 1, "8": 0, "9": 1, "10": 1}},
+    {"id": "band-d", "name": "Sample band D", "price": 36, "width_mm": 3, "photo": "", "sizes": {"5": 1, "6": 2, "7": 1, "8": 1, "9": 1, "10": 1}},
+    {"id": "band-e", "name": "Sample band E", "price": 52, "width_mm": 6, "photo": "", "sizes": {"5": 0, "6": 1, "7": 1, "8": 1, "9": 1, "10": 0}},
+    {"id": "band-f", "name": "Sample band F", "price": 52, "width_mm": 5, "photo": "", "sizes": {"5": 1, "6": 1, "7": 0, "8": 1, "9": 1, "10": 1}},
+    {"id": "band-g", "name": "Sample band G", "price": 52, "width_mm": 7, "photo": "", "sizes": {"5": 0, "6": 0, "7": 1, "8": 1, "9": 1, "10": 1}},
+    {"id": "band-h", "name": "Sample band H", "price": 52, "width_mm": 6, "photo": "", "sizes": {"5": 1, "6": 1, "7": 1, "8": 1, "9": 0, "10": 0}}
+  ]
+}

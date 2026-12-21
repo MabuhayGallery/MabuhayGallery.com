@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silver bands · Mabuhay · Crested Butte</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sterling silver bands from Mabuhay on Elk Avenue, Crested Butte. Every design in every size. Three bands, $10 off.">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Shared catalogue style, copied from index.html. Band room additions at the end. */
+:root{--bg:#F6EFDE;--ink:#1A1713;--soft:#6B6155;--rule:#D9CCAD;--terra:#A4553F;
+  --display:"Marcellus",Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+figure{margin:0}
+.col{max-width:760px;margin:0 auto;padding-inline:max(6vw,22px)}
+.nw{white-space:nowrap}
+.ask{display:inline-block;margin-top:8px;font-style:italic;color:var(--soft);border-bottom:1px solid var(--rule);line-height:1.4}
+.ask:hover{color:var(--ink);border-color:var(--terra)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* masthead */
+.mast{text-align:center;padding:clamp(36px,7vw,84px) 0 clamp(32px,5vw,60px)}
+.mast a{display:inline-block}
+.mast img{height:76px;width:auto;margin:0 auto 18px}
+.mast h1,.mast .name{font-family:var(--display);font-size:clamp(40px,6vw,58px);letter-spacing:.01em;line-height:1.1}
+.mast p{margin:10px 0 0;color:var(--soft);font-style:italic}
+.mast.small{padding:28px 0 8px}
+.mast.small img{height:48px;margin-bottom:8px}
+.mast.small .name{font-size:28px}
+
+/* plates */
+.plate{padding-block:clamp(40px,7vw,96px)}
+.plate.first{max-width:860px;padding-top:0}
+.plate.narrow{max-width:600px}
+.plate .im img{width:100%;height:auto}
+.label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}
+.label h2{font-size:clamp(23px,3vw,28px)}
+.label .r{color:var(--soft);font-size:17px;font-style:italic}
+.cap{margin:4px 0 0;color:var(--soft);font-size:16px}
+.orn{text-align:center;color:var(--terra);font-size:18px;letter-spacing:.6em;padding-left:.6em}
+
+/* rings */
+.drop{padding-block:clamp(40px,7vw,96px)}
+.drop .hd{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.drop .hd h2{font-size:clamp(28px,3.6vw,36px)}
+.drop .hd p{margin:8px auto 0;color:var(--soft);font-style:italic}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(18px,4vw,48px)}
+.ring .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#0d0d0c}
+.ring .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.ring .im:hover img{transform:scale(1.02)}
+.ring .t{margin-top:12px;font-family:var(--display);font-size:19px;line-height:1.25}
+.ring .m{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:16px;margin-top:2px}
+.ring .m b{font-weight:400;color:var(--ink);white-space:nowrap}
+.ring .ask{font-size:16px}
+.ring.sold .im img{filter:grayscale(.6) brightness(.75)}
+.ring .tag{font-style:italic;color:var(--terra)}
+
+/* closing text */
+.close{padding-block:clamp(40px,7vw,90px);text-align:center}
+.close p{margin:0 auto 12px;max-width:32em;color:var(--soft)}
+.close .big{font-family:var(--display);font-size:24px;color:var(--ink);margin-bottom:14px}
+
+/* single ring */
+.back{display:inline-block;font-style:italic;color:var(--soft);margin:4px 0 24px}
+.back:hover{color:var(--ink)}
+.pc{max-width:1000px;margin:0 auto;padding:0 max(6vw,22px) 80px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
+.pc .main{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0d0d0c}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:64px;aspect-ratio:4/5;padding:0;border:1px solid var(--rule);background:none;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pc h1{font-size:clamp(30px,4vw,40px)}
+.pc .price{margin:10px 0 0;font-size:22px}
+.pc .price small{font-size:16px;color:var(--soft);font-style:italic}
+.pc .status{margin:2px 0 0;color:var(--soft);font-style:italic}
+.pc .desc{margin:22px 0 0}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--rule);font-size:17px}
+.pc dt{color:var(--soft)}
+.pc dd{margin:0}
+.holdbox{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.holdbox p{margin:0 0 14px;color:var(--soft);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);font:500 17px/1 var(--body);letter-spacing:.02em;border:0;cursor:pointer}
+.btn:hover{background:#000}
+.copy{background:none;border:0;padding:0;margin-left:18px;font:italic 17px var(--body);color:var(--soft);border-bottom:1px solid var(--rule);cursor:pointer}
+.copied{font-size:16px;color:var(--soft);margin-top:10px;min-height:1em}
+.fine{margin-top:26px;padding:0;list-style:none;font-size:16px;color:var(--soft)}
+.fine li{padding:6px 0;border-top:1px solid var(--rule)}
+.pair a{border-bottom:1px solid var(--rule)}
+.stick{display:none}
+
+footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px;line-height:1.9}
+footer a[href^="/"]{border-bottom:1px solid var(--rule)}
+@media(max-width:760px){
+  .pc{grid-template-columns:1fr}
+  body.has-stick{padding-bottom:76px}
+  .stick{display:flex;position:fixed;inset:auto 0 0 0;z-index:5;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,239,222,.97);border-top:1px solid var(--rule)}
+  .stick span{font-size:16px;color:var(--soft)} .stick b{color:var(--ink);font-weight:400}
+  .stick .btn{min-height:44px;padding:0 18px}
+}
+@media(max-width:560px){body{font-size:18px}.rings{gap:34px 14px}.ring .t{font-size:16px}.ring .m,.ring .ask{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ring .im img{transition:none}}
+
+/* band room */
+.intro{text-align:center;padding-bottom:clamp(28px,5vw,48px)}
+.intro h1{font-size:clamp(32px,4.6vw,44px)}
+.intro p{margin:10px auto 0;max-width:30em;color:var(--soft);font-style:italic}
+.bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(18px,4vw,48px)}
+.band .im{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#0d0d0c;color:#8f8573;font-style:italic;font-size:15px}
+.band .im img{width:100%;height:100%;object-fit:cover}
+.band .t{margin-top:12px;font-family:var(--display);font-size:19px;line-height:1.25}
+.band .m{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:16px;margin-top:2px}
+.band .m b{font-weight:400;color:var(--ink)}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sizes button{min-width:40px;min-height:40px;padding:0 8px;border:1px solid var(--rule);background:none;font:16px var(--body);color:var(--ink);cursor:pointer}
+.sizes button:hover{border-color:var(--ink)}
+.sizes button[disabled]{color:#b9ae98;text-decoration:line-through;cursor:default;border-color:transparent}
+.sizes .left{font-size:13px;color:var(--terra);margin-left:2px}
+.how{max-width:34em;margin:clamp(48px,7vw,80px) auto 0;color:var(--soft);font-size:17px;text-align:center}
+.how p{margin:0 0 10px}
+.tray{position:fixed;inset:auto 0 0 0;z-index:6;background:rgba(246,239,222,.98);border-top:1px solid var(--rule);
+  padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:none}
+.tray.on{display:block}
+.tray .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.tray ul{list-style:none;margin:0;padding:0;font-size:16px;color:var(--soft)}
+.tray li button{background:none;border:0;color:var(--soft);font:15px var(--body);cursor:pointer;padding:0 0 0 6px}
+.tray .sum{font-size:18px}
+.tray .sum small{display:block;font-size:14px;color:var(--terra);font-style:italic}
+.tray .acts{display:flex;gap:14px;align-items:center}
+body.trayon{padding-bottom:150px}
+.preview{background:var(--terra);color:var(--bg);text-align:center;font-size:15px;padding:8px 16px}
+@media(max-width:560px){.bands{gap:34px 14px}.band .t{font-size:16px}.band .m{font-size:14px}.sizes button{min-width:36px;min-height:38px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="preview">Preview with sample bands. Not live.</div>
+<div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+<main class="col" id="view">
+  <section class="intro">
+    <h1>Silver bands</h1>
+    <p>Sterling silver, worn alone or stacked. Pick a design and your size. Three bands, $10 off.</p>
+  </section>
+  <div class="bands" id="bands"></div>
+  <section class="how">
+    <p>Not sure of your size? Text us and we'll mail you a ring sizer, free.</p>
+    <p>Wrong size? Send the band back within 14 days and we'll swap it for the right one, free.</p>
+    <p>Bands ship by USPS Ground Advantage, free on three or more.</p>
+    <p><a class="ask" href="/">Back to the signature rings</a></p>
+  </section>
+</main>
+
+<div class="tray" id="tray"><div class="in">
+  <ul id="picks"></ul>
+  <div class="sum" id="sum"></div>
+  <div class="acts"><a class="btn" id="order" href="#">Order by text</a></div>
+</div></div>
+
+<footer>
+  Mabuhay Gallery · 404 Elk Avenue, Crested Butte, Colorado 81224<br>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">970-901-1618</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
+  <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
+</footer>
+
+<script>
+{
+const SMS = "+19709011618", SHIP = 6;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toLocaleString("en-US");
+let D = null, picks = [];
+
+const left = (b, s) => b.sizes[s] - picks.filter(p => p.id === b.id && p.size === s).length;
+
+function card(b){
+  const sizes = Object.keys(b.sizes).map(s => {
+    const n = left(b, s);
+    return `<button type="button" data-id="${esc(b.id)}" data-size="${esc(s)}" ${n > 0 ? "" : "disabled"} aria-label="Add ${esc(b.name)}, size ${esc(s)}">${esc(s)}</button>`;
+  }).join("");
+  return `<div class="band">
+    <div class="im">${b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">` : "Photo to come"}</div>
+    <div class="t">${esc(b.name)}</div>
+    <div class="m"><span>${b.width_mm} mm wide</span><b>${money(b.price)}</b></div>
+    <div class="sizes">${sizes}</div>
+  </div>`;
+}
+
+function totals(){
+  const sub = picks.reduce((a, p) => a + p.price, 0);
+  const off = Math.floor(picks.length / D.set_size) * D.set_off;
+  const ship = picks.length >= D.set_size ? 0 : SHIP;
+  return {sub, off, ship, total: sub - off + ship};
+}
+
+function render(){
+  $("#bands").innerHTML = D.designs.map(card).join("");
+  const t = totals(), n = picks.length;
+  $("#tray").classList.toggle("on", n > 0);
+  document.body.classList.toggle("trayon", n > 0);
+  $("#picks").innerHTML = picks.map((p, i) => `<li>${esc(p.name)}, size ${esc(p.size)} <button type="button" data-rm="${i}" aria-label="Remove">remove</button></li>`).join("");
+  const nudge = n % D.set_size ? `Add ${D.set_size - n % D.set_size} more for $${D.set_off} off${n < D.set_size ? " and free shipping" : ""}` : "";
+  $("#sum").innerHTML = `${money(t.total)}${t.off ? ` <small>$${t.off} off${t.ship ? "" : ", free shipping"}</small>` : t.ship ? ` <small>includes $${SHIP} shipping</small>` : ""}${nudge ? `<small>${nudge}</small>` : ""}`;
+  const msg = `Hi, I'd like to order: ${picks.map(p => `${p.name} size ${p.size}`).join("; ")}. Total ${money(t.total)}.`;
+  $("#order").href = `sms:${SMS}?&body=${encodeURIComponent(msg)}`;
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-size]");
+  if (a){ const b = D.designs.find(x => x.id === a.dataset.id); if (left(b, a.dataset.size) > 0){ picks.push({id: b.id, name: b.name, price: b.price, size: a.dataset.size}); render(); } return; }
+  const r = e.target.closest("[data-rm]");
+  if (r){ picks.splice(+r.dataset.rm, 1); render(); }
+});
+
+fetch("bands.json").then(r => r.json()).then(d => { D = d; render(); })
+  .catch(() => { $("#bands").innerHTML = '<p class="cap">The bands didn\'t load. Reload the page, or call 970-901-1618.</p>'; });
+}
+</script>
+</body>
+</html>
