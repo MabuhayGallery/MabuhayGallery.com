@@ -374,11 +374,11 @@ def privacy_page(style):
 
 
 def first_page(style):
-    """The first-look invitation at a plain address other places can link to."""
+    """The first-look invitation. Permanent address: Square receipts link to /first/?from=receipt."""
     return simple_page(style, "first", "First look", "New one-of-one rings, two days before they go on the site.",
                        '<style>.fl{margin:0;text-align:left}</style><div id="fl"></div><noscript>Write to contact@mabuhaygallery.com to join.</noscript>'
                        '<script src="/tools/first-look.js"></script>'
-                       '<script>document.getElementById("fl").innerHTML = firstLook.html; firstLook.start("page");</script>')
+                       '<script>document.getElementById("fl").innerHTML = firstLook.html; const from = new URLSearchParams(location.search).get("from"); firstLook.start(["receipt", "card"].includes(from) ? from : "page");</script>')
 
 
 def main():

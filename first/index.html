@@ -139,7 +139,7 @@ footer a[href^="/"]{border-bottom:1px solid var(--rule)}
     <a class="back" href="/">← Mabuhay</a>
     <div class="pc" style="display:block;padding:0 0 80px">
       <h1>First look</h1>
-      <style>.fl{margin:0;text-align:left}</style><div id="fl"></div><noscript>Write to contact@mabuhaygallery.com to join.</noscript><script src="/tools/first-look.js"></script><script>document.getElementById("fl").innerHTML = firstLook.html; firstLook.start("page");</script>
+      <style>.fl{margin:0;text-align:left}</style><div id="fl"></div><noscript>Write to contact@mabuhaygallery.com to join.</noscript><script src="/tools/first-look.js"></script><script>document.getElementById("fl").innerHTML = firstLook.html; const from = new URLSearchParams(location.search).get("from"); firstLook.start(["receipt", "card"].includes(from) ? from : "page");</script>
     </div>
   </div>
 </main>
