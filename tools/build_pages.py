@@ -7,6 +7,7 @@ Run from the site folder after any change to pieces.json:
 It writes:
   rings/<id>/index.html  one page per ring, readable without JavaScript,
                          with product data (price, availability, returns)
+  antiques/index.html    the antiques page, from antiques.json
   feed.xml               product feed for Google Merchant Center (free listings)
   sitemap.xml, robots.txt
 
@@ -373,6 +374,76 @@ def privacy_page(style):
     return simple_page(style, "privacy", "Privacy", "How Mabuhay Gallery handles your details.", inner)
 
 
+def antiques_page(style, a):
+    """The antiques page: what is in the gallery, then the archive. Words come only from antiques.json."""
+    def label(p, tag):
+        when = " · ".join(x for x in (p["place"], p["date"]) if x)
+        how = f'<p class="how">{esc(p["how"])}</p>' if p.get("how") else ""
+        note = f'<p class="how"><a href="{esc(p["link"])}">{esc(p["note"])}</a></p>' if p.get("note") else ""
+        return f"""<{tag}>{esc(p['name'])}</{tag}><p class="when">{esc(when)}</p><p>{esc(p['text'])}</p>{how}{note}"""
+    now = "".join(f"""<figure class="here" id="{esc(p['id'])}"><img src="/{esc(p['photo'])}" alt="{esc(p['alt'])}"><figcaption>{label(p, 'h3')}</figcaption></figure>""" for p in a["gallery"])
+    past = "".join(f"""<figure id="{esc(p['id'])}"><img src="/{esc(p['photo'])}" alt="{esc(p['alt'])}" loading="lazy"><figcaption>{label(p, 'h3')}</figcaption></figure>""" for p in a["archive"])
+    also = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in a["also"])
+    css = """
+.ant{max-width:860px;margin:0 auto;padding:0 max(6vw,22px) 80px}
+.ant h1{font-size:clamp(34px,5vw,46px);text-align:center}
+.ant .in{max-width:34em;margin:18px auto 0;text-align:center;color:var(--soft)}
+.ant h2{font-size:clamp(26px,3.4vw,34px);text-align:center;margin:clamp(56px,8vw,96px) 0 clamp(28px,4vw,44px)}
+.ant figure img{width:100%;height:auto}
+.ant h3{font-size:23px;margin-top:16px}
+.ant figcaption p{margin:8px 0 0}
+.ant .when{margin-top:2px;color:var(--soft);font-style:italic}
+.ant .how{color:var(--soft);font-size:17px}
+.ant .how a{border-bottom:1px solid var(--rule)}
+.arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,68px) clamp(24px,5vw,56px)}
+.arch img{aspect-ratio:1;object-fit:cover}
+.also{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--rule)}
+.also dt,.also dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.also dt{padding-right:20px;font-family:var(--display);font-size:18px}
+.also dd{color:var(--soft);font-size:17px}
+.ant .end{text-align:center;margin-top:56px}
+@media(max-width:560px){.arch,.also{grid-template-columns:minmax(0,1fr)}.also dt{border:0;padding-bottom:0}.also dd{padding-top:2px}}
+"""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antiques · Mabuhay · Crested Butte</title>
+<meta name="description" content="Antiques from Burma, Thailand, Laos and India at Mabuhay Gallery, 404 Elk Avenue, Crested Butte, with an archive of past pieces.">
+<link rel="canonical" href="{SITE}/antiques/">
+<meta property="og:title" content="Antiques · Mabuhay">
+<meta property="og:url" content="{SITE}/antiques/">
+<meta property="og:image" content="{img_url(a['gallery'][0]['photo'] if a['gallery'] else a['archive'][0]['photo'])}">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>{style}{css}</style>
+</head>
+<body>
+<main>
+  <div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+  <div class="ant">
+    <a class="back" href="/">← Mabuhay</a>
+    <h1>Antiques</h1>
+    {"".join(f'<p class="in">{esc(t)}</p>' for t in a["intro"])}
+    {f'<h2>In the gallery</h2>{now}' if now else ''}
+    <h2>From the archive</h2>
+    <div class="arch">{past}</div>
+    <h2>Also carried</h2>
+    <dl class="also">{also}</dl>
+    <p class="end"><a class="ask" href="sms:{SMS}">Ask about a piece</a><br><span class="nw">{PHONE}</span></p>
+  </div>
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+
+
 def main():
     pieces = json.loads((ROOT / "pieces.json").read_text())
     by_id = {p["id"]: p for p in pieces}
@@ -393,9 +464,11 @@ def main():
     for name, build in (("about", about_page), ("privacy", privacy_page)):
         (ROOT / name).mkdir(exist_ok=True)
         (ROOT / name / "index.html").write_text(build(style))
+    (ROOT / "antiques").mkdir(exist_ok=True)
+    (ROOT / "antiques" / "index.html").write_text(antiques_page(style, json.loads((ROOT / "antiques.json").read_text())))
     (ROOT / "feed.xml").write_text(feed(pieces))
     today = datetime.date.today().isoformat()
-    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
+    urls = [f"{SITE}/", f"{SITE}/antiques/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antiques · Mabuhay · Crested Butte</title>
+<meta name="description" content="Antiques from Burma, Thailand, Laos and India at Mabuhay Gallery, 404 Elk Avenue, Crested Butte, with an archive of past pieces.">
+<link rel="canonical" href="https://mabuhaygallery.com/antiques/">
+<meta property="og:title" content="Antiques · Mabuhay">
+<meta property="og:url" content="https://mabuhaygallery.com/antiques/">
+<meta property="og:image" content="https://mabuhaygallery.com/img/antiques/betel-boxes.jpg">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* VOICE: a gallery catalogue: few words, set small, nothing sold hard.
+   IDEA: the site is a printed catalogue of the house: plates, each with a museum label beneath.
+   PICTURE: Jade's photos as plates, centred, with wide margins.
+   COLOUR and TYPE: logo cloth ground, ink, terracotta only in the mark and ornaments; Marcellus for names, EB Garamond for the rest.
+   LAYOUT: one centred column of plates; each ring opens to its own page.
+   Ring pages live in rings/<id>/ and are built from pieces.json by tools/build_pages.py (which copies this style block). */
+:root{--bg:#F6EFDE;--ink:#1A1713;--soft:#6B6155;--rule:#D9CCAD;--terra:#A4553F;
+  --display:"Marcellus",Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+figure{margin:0}
+.col{max-width:760px;margin:0 auto;padding-inline:max(6vw,22px)}
+.nw{white-space:nowrap}
+.ask{display:inline-block;margin-top:8px;font-style:italic;color:var(--soft);border-bottom:1px solid var(--rule);line-height:1.4}
+.ask:hover{color:var(--ink);border-color:var(--terra)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* masthead */
+.mast{text-align:center;padding:clamp(36px,7vw,84px) 0 clamp(32px,5vw,60px)}
+.mast a{display:inline-block}
+.mast img{height:76px;width:auto;margin:0 auto 18px}
+.mast h1,.mast .name{font-family:var(--display);font-size:clamp(40px,6vw,58px);letter-spacing:.01em;line-height:1.1}
+.mast p{margin:10px 0 0;color:var(--soft);font-style:italic}
+.mast.small{padding:28px 0 8px}
+.mast.small img{height:48px;margin-bottom:8px}
+.mast.small .name{font-size:28px}
+
+/* plates */
+.plate{padding-block:clamp(40px,7vw,96px)}
+.plate.first{max-width:860px;padding-top:0}
+.plate.narrow{max-width:600px}
+.plate .im img{width:100%;height:auto}
+.label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}
+.label h2{font-size:clamp(23px,3vw,28px)}
+.label .r{color:var(--soft);font-size:17px;font-style:italic}
+.cap{margin:4px 0 0;color:var(--soft);font-size:16px}
+.orn{text-align:center;color:var(--terra);font-size:18px;letter-spacing:.6em;padding-left:.6em}
+
+/* rings */
+.drop{padding-block:clamp(40px,7vw,96px)}
+.drop .hd{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.drop .hd h2{font-size:clamp(28px,3.6vw,36px)}
+.drop .hd p{margin:8px auto 0;color:var(--soft);font-style:italic}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(18px,4vw,48px)}
+.ring .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#0d0d0c}
+.ring .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.ring .im:hover img{transform:scale(1.02)}
+.ring .t{margin-top:12px;font-family:var(--display);font-size:19px;line-height:1.25}
+.ring .m{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:16px;margin-top:2px}
+.ring .m b{font-weight:400;color:var(--ink);white-space:nowrap}
+.ring .ask{font-size:16px}
+.ring.sold .im img{filter:grayscale(.6) brightness(.75)}
+.ring .tag{font-style:italic;color:var(--terra)}
+
+/* closing text */
+.close{padding-block:clamp(40px,7vw,90px);text-align:center}
+.close p{margin:0 auto 12px;max-width:32em;color:var(--soft)}
+.close .big{font-family:var(--display);font-size:24px;color:var(--ink);margin-bottom:14px}
+
+/* single ring */
+.back{display:inline-block;font-style:italic;color:var(--soft);margin:4px 0 24px}
+.back:hover{color:var(--ink)}
+.pc{max-width:1000px;margin:0 auto;padding:0 max(6vw,22px) 80px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
+.pc .main{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0d0d0c}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:64px;aspect-ratio:4/5;padding:0;border:1px solid var(--rule);background:none;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pc h1{font-size:clamp(30px,4vw,40px)}
+.pc .price{margin:10px 0 0;font-size:22px}
+.pc .price small{font-size:16px;color:var(--soft);font-style:italic}
+.pc .status{margin:2px 0 0;color:var(--soft);font-style:italic}
+.pc .desc{margin:22px 0 0}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--rule);font-size:17px}
+.pc dt{color:var(--soft)}
+.pc dd{margin:0}
+.holdbox{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.holdbox p{margin:0 0 14px;color:var(--soft);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);font:500 17px/1 var(--body);letter-spacing:.02em;border:0;cursor:pointer}
+.btn:hover{background:#000}
+.copy{background:none;border:0;padding:0;margin-left:18px;font:italic 17px var(--body);color:var(--soft);border-bottom:1px solid var(--rule);cursor:pointer}
+.copied{font-size:16px;color:var(--soft);margin-top:10px;min-height:1em}
+.fine{margin-top:26px;padding:0;list-style:none;font-size:16px;color:var(--soft)}
+.fine li{padding:6px 0;border-top:1px solid var(--rule)}
+.pair a{border-bottom:1px solid var(--rule)}
+.stick{display:none}
+
+footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px;line-height:1.9}
+footer a[href^="/"]{border-bottom:1px solid var(--rule)}
+@media(max-width:760px){
+  .pc{grid-template-columns:1fr}
+  body.has-stick{padding-bottom:76px}
+  .stick{display:flex;position:fixed;inset:auto 0 0 0;z-index:5;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,239,222,.97);border-top:1px solid var(--rule)}
+  .stick span{font-size:16px;color:var(--soft)} .stick b{color:var(--ink);font-weight:400}
+  .stick .btn{min-height:44px;padding:0 18px}
+}
+@media(max-width:560px){body{font-size:18px}.rings{gap:34px 14px}.ring .t{font-size:16px}.ring .m,.ring .ask{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ring .im img{transition:none}}
+
+.ant{max-width:860px;margin:0 auto;padding:0 max(6vw,22px) 80px}
+.ant h1{font-size:clamp(34px,5vw,46px);text-align:center}
+.ant .in{max-width:34em;margin:18px auto 0;text-align:center;color:var(--soft)}
+.ant h2{font-size:clamp(26px,3.4vw,34px);text-align:center;margin:clamp(56px,8vw,96px) 0 clamp(28px,4vw,44px)}
+.ant figure img{width:100%;height:auto}
+.ant h3{font-size:23px;margin-top:16px}
+.ant figcaption p{margin:8px 0 0}
+.ant .when{margin-top:2px;color:var(--soft);font-style:italic}
+.ant .how{color:var(--soft);font-size:17px}
+.ant .how a{border-bottom:1px solid var(--rule)}
+.arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,68px) clamp(24px,5vw,56px)}
+.arch img{aspect-ratio:1;object-fit:cover}
+.also{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--rule)}
+.also dt,.also dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.also dt{padding-right:20px;font-family:var(--display);font-size:18px}
+.also dd{color:var(--soft);font-size:17px}
+.ant .end{text-align:center;margin-top:56px}
+@media(max-width:560px){.arch,.also{grid-template-columns:minmax(0,1fr)}.also dt{border:0;padding-bottom:0}.also dd{padding-top:2px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+  <div class="ant">
+    <a class="back" href="/">← Mabuhay</a>
+    <h1>Antiques</h1>
+    <p class="in">We have been buying in Southeast Asia for more than 25 years. Each label says what a piece is, where and when it was made, and how we came to it where we have that on record.</p><p class="in">Dates are our own readings unless a mark or a document gives one.</p>
+    <h2>In the gallery</h2><figure class="here" id="betel-boxes"><img src="/img/antiques/betel-boxes.jpg" alt="Three cylindrical lacquer boxes in dark red and black, incised with court scenes, on top of a cabinet"><figcaption><h3>Three betel boxes</h3><p class="when">Burma · Late 19th to early 20th century</p><p>Lacquer, cut by hand in the technique called yun: the design is incised through the surface and filled with color. The scenes are of court life. The leaf was kept below, with a tray above for lime, areca nut and clove. Betel was offered to guests, and the box showed the standing of the house.</p><p class="how"><a href="https://roots.gov.sg/Collection-Landing/listing/1265986">The Asian Civilisations Museum in Singapore has a box of this kind from Bagan, dated 1901.</a></p></figcaption></figure>
+    <h2>From the archive</h2>
+    <div class="arch"><figure id="u-sa"><img src="/img/antiques/u-sa.jpg" alt="A framed painting of a man in gold court dress sitting in long grass, writing, with Burmese lettering above him" loading="lazy"><figcaption><h3>Portrait of Myawaddy Mingyi U Sa</h3><p class="when">Burma · Early 20th century</p><p>Oil on glass over oil on wood. The name lettered at the top is U Sa (1766–1853), who served four kings as a soldier, poet and composer, and brought marionette plays to the court at Ava. Our notes say he is writing to his wife before leaving for war.</p><p class="how">Bought in a small town outside Mandalay.</p></figcaption></figure><figure id="puppet-head"><img src="/img/antiques/puppet-head.jpg" alt="A carved wooden head in worn red lacquer with a tall tiered crown and a hinged mouth" loading="lazy"><figcaption><h3>Marionette head</h3><p class="when">Burma · Early 20th century</p><p>Tropical hardwood and red lacquer, with a mouth that moves. Marionette troupes played for the Burmese kings, who used the plays to say what could not be said openly at court. That patronage ended when the British took Upper Burma in 1885.</p></figcaption></figure><figure id="seed"><img src="/img/antiques/seed.jpg" alt="A large dark carved seed held in a hand, with many strands of small coloured beads" loading="lazy"><figcaption><h3>A single seed, beaded</h3><p class="when">Hmong people, Laos · Age unknown</p><p>The largest seed we have seen, worked and strung with beads. We shared no language with the seller, and nothing written came with it. If you have seen another, please tell us.</p><p class="how">Bought in Vientiane in the late 1990s, when Laos had just opened to travelers.</p></figcaption></figure><figure id="nat"><img src="/img/antiques/nat.jpg" alt="A painted wooden figure of a man seated on a red base, a mallet raised in one hand, his thighs covered in dark tattoos" loading="lazy"><figcaption><h3>Seated nat with a mallet</h3><p class="when">Burma · Mid 20th century</p><p>Painted teak. Nats are the spirits of Burma, honored alongside the Buddha. This one is tattooed from waist to knee, an old custom among men in Burma. The lettering on the base reads Bo Bo Nyo; Bo Bo is a respectful name for a guardian spirit.</p><p class="how">In our own collection for about 15 years before it was offered.</p></figcaption></figure><figure id="lanna-buddha"><img src="/img/antiques/lanna-buddha.jpg" alt="A brown bronze Buddha seated on a footed base, right hand reaching to the ground" loading="lazy"><figcaption><h3>Seated Buddha, Lanna style</h3><p class="when">Thailand · 20th century</p><p>Bronze, 650 grams. The right hand reaches down to touch the earth, calling it to witness his right to enlightenment.</p></figcaption></figure><figure id="shan-buddha"><img src="/img/antiques/shan-buddha.jpg" alt="A dark bronze Buddha with a tall pointed finial, seated on a stepped base" loading="lazy"><figcaption><h3>Seated Buddha, Shan style</h3><p class="when">Burma · 20th century</p><p>Bronze, on a high stepped throne, in the manner of the Shan State in northern Burma.</p></figcaption></figure><figure id="winged-horses"><img src="/img/antiques/winged-horses.jpg" alt="Two polished bronze winged horses rearing side by side" loading="lazy"><figcaption><h3>Pair of winged horses</h3><p class="when">Thailand · Mid 20th century</p><p>Bronze.</p><p class="how">Bought in Thailand from an established dealer.</p></figcaption></figure><figure id="teak-buddha"><img src="/img/antiques/teak-buddha.jpg" alt="An unfinished teak carving of a seated Buddha showing the natural grain" loading="lazy"><figcaption><h3>Buddha in old teak</h3><p class="when">Mandalay, Burma · New carving</p><p>Cut from teak taken from old buildings and farm equipment. The old wood has long since dried, so it holds its shape after carving. No stain or finish.</p><p class="how">Bought from the carver, who works from a temple in Mandalay, as his father did.</p></figcaption></figure><figure id="hound"><img src="/img/antiques/hound.jpg" alt="A lean dark bronze hound standing with its head turned" loading="lazy"><figcaption><h3>Bronze hound</h3><p class="when">India · Mid 20th century</p><p>Bronze, with a dark patina.</p></figcaption></figure><figure id="leopards"><img src="/img/antiques/leopards.jpg" alt="Two seated bronze leopards with hammered spots" loading="lazy"><figcaption><h3>Pair of leopards</h3><p class="when">India · Mid 20th century</p><p>Bronze, 2 kilograms the pair.</p><p class="how">Bought in Nepal.</p></figcaption></figure><figure id="cat"><img src="/img/antiques/cat.jpg" alt="A smooth brass cat sitting upright" loading="lazy"><figcaption><h3>Seated cat</h3><p class="when">India · 1950s</p><p>Brass, 1.3 kilograms.</p></figcaption></figure></div>
+    <h2>Also carried</h2>
+    <dl class="also"><dt>Art Nouveau majolica tiles</dt><dd>Made in England and Japan, used in colonial Burma, about 1900. One pattern came as a set of five.</dd><dt>Pair of greeting figures</dt><dd>Colonial Burma, 1910s to 1920s. Each cut from one piece of wood, except the arms.</dd><dt>Lacquer boxes</dt><dd>Burma, about 1900.</dd><dt>Lacquer inkwell</dt><dd>Burma.</dd><dt>Marionette head of a soldier</dt><dd>Teak, Burma. Bought in Mandalay.</dd><dt>Thurathadi, gilded lacquer</dt><dd>Burma, mid 1900s. The guardian of learning, to whom students pray before exams.</dd><dt>Lokanat, gilded and lacquered bronze</dt><dd>Burma, 20th century. A guardian spirit, and a Burmese symbol of peace.</dd><dt>Buddha in teak and glass, Mandalay style</dt><dd>Burma, about 1960.</dd><dt>Wood carving</dt><dd>Burma, 1960s.</dd><dt>Buddha in white marble with gold</dt><dd>Mandalay, new, by the same carver as the teak Buddha above.</dd><dt>Buddha, oil on teak</dt><dd>Northern Thailand, contemporary. Painted on shutters from old Lanna houses.</dd><dt>Head of the Buddha, bronze</dt><dd>Northern Thailand. A replica in the Lanna style.</dd><dt>Live-edge teak root table</dt><dd></dd></dl>
+    <p class="end"><a class="ask" href="sms:+19709011618">Ask about a piece</a><br><span class="nw">970-901-1618</span></p>
+  </div>
+</main>
+<footer>
+  Mabuhay Gallery · 404 Elk Avenue, Crested Butte, Colorado 81224<br>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">970-901-1618</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
+  <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
+</footer>
+</body>
+</html>
