@@ -364,13 +364,21 @@ def privacy_page(style):
     rows = [
         ("What we keep", "Only what you give us to buy or ask about a piece: your name, phone number, email and shipping address."),
         ("Payments", "Card payments are handled by Square. We never see or keep your full card number."),
-        ("How we use it", "To answer you, complete and ship your order, and handle a return. If you sign up for our letters, to send them; every letter has a way to stop them."),
-        ("Who sees it", "Square (payments and invoices) and the US Postal Service or our label service (shipping). We never sell or trade your details."),
-        ("This site", "No ads, no tracking cookies and no accounts."),
+        ("How we use it", "To answer you, complete and ship your order, and handle a return. If you sign up for our letters or first look, to send them; every one has a way to stop them."),
+        ("Who sees it", "Square (payments and invoices), the US Postal Service or our label service (shipping), and the services that store and deliver our letters. We never sell or trade your details."),
+        ("This site", "No ads, no tracking cookies and no accounts. We count visits to the first-look page, never who made them."),
         ("Your choice", "Ask us to show or delete what we hold about you at contact@mabuhaygallery.com or 970-901-1618."),
     ]
     inner = "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
     return simple_page(style, "privacy", "Privacy", "How Mabuhay Gallery handles your details.", inner)
+
+
+def first_page(style):
+    """The first-look invitation at a plain address other places can link to."""
+    return simple_page(style, "first", "First look", "New one-of-one rings, two days before they go on the site.",
+                       '<style>.fl{margin:0;text-align:left}</style><div id="fl"></div><noscript>Write to contact@mabuhaygallery.com to join.</noscript>'
+                       '<script src="/tools/first-look.js"></script>'
+                       '<script>document.getElementById("fl").innerHTML = firstLook.html; firstLook.start("page");</script>')
 
 
 def main():
@@ -390,12 +398,12 @@ def main():
             d.rmdir()
     (ROOT / "policies").mkdir(exist_ok=True)
     (ROOT / "policies" / "index.html").write_text(policies_page(style))
-    for name, build in (("about", about_page), ("privacy", privacy_page)):
+    for name, build in (("about", about_page), ("privacy", privacy_page), ("first", first_page)):
         (ROOT / name).mkdir(exist_ok=True)
         (ROOT / name / "index.html").write_text(build(style))
     (ROOT / "feed.xml").write_text(feed(pieces))
     today = datetime.date.today().isoformat()
-    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
+    urls = [f"{SITE}/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/", f"{SITE}/first/"] + [url_of(p) for p in pieces]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)

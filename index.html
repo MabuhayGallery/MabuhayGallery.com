@@ -125,6 +125,19 @@ footer a[href^="/"]{border-bottom:1px solid var(--rule)}
 }
 @media(max-width:560px){body{font-size:18px}.rings{gap:34px 14px}.ring .t{font-size:16px}.ring .m,.ring .ask{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.ring .im img{transition:none}}
+/* first look */
+.fl{max-width:440px;margin:0 auto clamp(40px,6vw,64px);text-align:center}
+.drop .fl-hd{margin-bottom:0}
+.drop .fl-hd h2{font-size:26px}
+.fl p{margin:8px 0 18px}
+.fl form{display:flex;border-bottom:1px solid var(--ink)}
+.fl input[type=email]{flex:1;min-width:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;padding:10px 2px;min-height:44px}
+.fl input::placeholder{color:var(--soft);opacity:1;font-style:italic}
+.fl input[type=email]:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.fl button{border:0;background:none;color:var(--ink);font:inherit;font-style:italic;padding:10px 4px 10px 16px;min-height:44px;cursor:pointer}
+.fl button:disabled{color:var(--soft)}
+.fl .trap{position:absolute;left:-9999px}
+.fl .note{margin:10px 0 0;color:var(--soft);font-size:16px}
 </style>
 </head>
 <body>
@@ -137,6 +150,7 @@ footer a[href^="/"]{border-bottom:1px solid var(--rule)}
   <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
 </footer>
 
+<script src="/tools/first-look.js"></script>
 <script>
 {
 const PHONE = "970-901-1618", SMS = "+19709011618";
@@ -146,6 +160,7 @@ const money = n => "$" + Number(n).toLocaleString("en-US");
 const holdMsg = p => `Hi, I'd like to hold the ${p.name} ring, size ${p.size}, ${money(p.price)}.`;
 const smsLink = body => `sms:${SMS}?&body=${encodeURIComponent(body)}`;
 let PIECES = [];
+const fromCard = new URLSearchParams(location.search).get("from") === "card"; /* the code on the card in every bag */
 
 const MAST = `<div class="col mast">
   <img src="img/brand/mark-ink.png" width="76" height="78" alt="">
@@ -185,6 +200,7 @@ function home(){
     <div class="orn" aria-hidden="true">· · ·</div>
     <section class="col drop" id="rings">
       <div class="hd"><h2>Signature rings</h2><p>${avail.length} rings by Gigs, each made once.</p></div>
+      ${fromCard ? `<div class="hd fl-hd"><h2>First look</h2></div>${firstLook.html}` : ""}
       <div class="rings">${avail.map(ringCard).join("")}</div>
       ${sold.length ? `<div class="hd" style="margin:72px 0 40px"><h2>Past rings</h2></div><div class="rings">${sold.map(ringCard).join("")}</div>` : ""}
     </section>
@@ -201,8 +217,9 @@ function home(){
     <section class="col close" style="padding-top:0">
       <p class="big">Buying from afar</p>
       <p>Buy a ring on its own page, or text the name of a piece to <span class="nw">${PHONE}</span> and we hold it for 48 hours and send a secure invoice. Rings ship free by USPS Priority Mail, insured, with a signature on delivery. Returns within 14 days.</p>
-      <p><a class="ask" href="sms:${SMS}?&body=NEXT">Text NEXT to see new pieces first</a></p>
+      <p><a class="ask" href="/first/">See new rings first</a></p>
     </section>`;
+  if (fromCard) firstLook.start("card");
   document.title = "Mabuhay · Jewelry, minerals and antiques · Crested Butte";
 }
 

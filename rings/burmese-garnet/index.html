@@ -125,6 +125,19 @@ footer a[href^="/"]{border-bottom:1px solid var(--rule)}
 }
 @media(max-width:560px){body{font-size:18px}.rings{gap:34px 14px}.ring .t{font-size:16px}.ring .m,.ring .ask{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.ring .im img{transition:none}}
+/* first look */
+.fl{max-width:440px;margin:0 auto clamp(40px,6vw,64px);text-align:center}
+.drop .fl-hd{margin-bottom:0}
+.drop .fl-hd h2{font-size:26px}
+.fl p{margin:8px 0 18px}
+.fl form{display:flex;border-bottom:1px solid var(--ink)}
+.fl input[type=email]{flex:1;min-width:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;padding:10px 2px;min-height:44px}
+.fl input::placeholder{color:var(--soft);opacity:1;font-style:italic}
+.fl input[type=email]:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.fl button{border:0;background:none;color:var(--ink);font:inherit;font-style:italic;padding:10px 4px 10px 16px;min-height:44px;cursor:pointer}
+.fl button:disabled{color:var(--soft)}
+.fl .trap{position:absolute;left:-9999px}
+.fl .note{margin:10px 0 0;color:var(--soft);font-size:16px}
 </style>
 </head>
 <body class="">
