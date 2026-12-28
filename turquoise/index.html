@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tibetan turquoise · Mabuhay · Crested Butte</title>
+<meta name="description" content="Tibetan turquoise at Mabuhay Gallery, Crested Butte: what the stone means in Tibet, where it comes from, how it is treated and how to care for it.">
+<link rel="canonical" href="https://mabuhaygallery.com/turquoise/">
+<meta property="og:title" content="Tibetan turquoise · Mabuhay">
+<meta property="og:url" content="https://mabuhaygallery.com/turquoise/">
+<meta property="og:image" content="https://mabuhaygallery.com/img/turquoise/lead.jpg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F6EFDE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* VOICE: a gallery catalogue: few words, set small, nothing sold hard.
+   IDEA: the site is a printed catalogue of the house: plates, each with a museum label beneath.
+   PICTURE: Jade's photos as plates, centred, with wide margins.
+   COLOUR and TYPE: logo cloth ground, ink, terracotta only in the mark and ornaments; Marcellus for names, EB Garamond for the rest.
+   LAYOUT: one centred column of plates; each ring opens to its own page.
+   Ring pages live in rings/<id>/ and are built from pieces.json by tools/build_pages.py (which copies this style block). */
+:root{--bg:#F6EFDE;--ink:#1A1713;--soft:#6B6155;--rule:#D9CCAD;--terra:#A4553F;
+  --display:"Marcellus",Georgia,serif;--body:"EB Garamond",Garamond,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+figure{margin:0}
+.col{max-width:760px;margin:0 auto;padding-inline:max(6vw,22px)}
+.nw{white-space:nowrap}
+.ask{display:inline-block;margin-top:8px;font-style:italic;color:var(--soft);border-bottom:1px solid var(--rule);line-height:1.4}
+.ask:hover{color:var(--ink);border-color:var(--terra)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* masthead */
+.mast{text-align:center;padding:clamp(36px,7vw,84px) 0 clamp(32px,5vw,60px)}
+.mast a{display:inline-block}
+.mast img{height:76px;width:auto;margin:0 auto 18px}
+.mast h1,.mast .name{font-family:var(--display);font-size:clamp(40px,6vw,58px);letter-spacing:.01em;line-height:1.1}
+.mast p{margin:10px 0 0;color:var(--soft);font-style:italic}
+.mast.small{padding:28px 0 8px}
+.mast.small img{height:48px;margin-bottom:8px}
+.mast.small .name{font-size:28px}
+
+/* plates */
+.plate{padding-block:clamp(40px,7vw,96px)}
+.plate.first{max-width:860px;padding-top:0}
+.plate.narrow{max-width:600px}
+.plate .im img{width:100%;height:auto}
+.label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}
+.label h2{font-size:clamp(23px,3vw,28px)}
+.label .r{color:var(--soft);font-size:17px;font-style:italic}
+.cap{margin:4px 0 0;color:var(--soft);font-size:16px}
+.orn{text-align:center;color:var(--terra);font-size:18px;letter-spacing:.6em;padding-left:.6em}
+
+/* rings */
+.drop{padding-block:clamp(40px,7vw,96px)}
+.drop .hd{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.drop .hd h2{font-size:clamp(28px,3.6vw,36px)}
+.drop .hd p{margin:8px auto 0;color:var(--soft);font-style:italic}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(18px,4vw,48px)}
+.ring .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#0d0d0c}
+.ring .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.ring .im:hover img{transform:scale(1.02)}
+.ring .t{margin-top:12px;font-family:var(--display);font-size:19px;line-height:1.25}
+.ring .m{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:16px;margin-top:2px}
+.ring .m b{font-weight:400;color:var(--ink);white-space:nowrap}
+.ring .ask{font-size:16px}
+.ring.sold .im img{filter:grayscale(.6) brightness(.75)}
+.ring .tag{font-style:italic;color:var(--terra)}
+
+/* closing text */
+.close{padding-block:clamp(40px,7vw,90px);text-align:center}
+.close p{margin:0 auto 12px;max-width:32em;color:var(--soft)}
+.close .big{font-family:var(--display);font-size:24px;color:var(--ink);margin-bottom:14px}
+
+/* single ring */
+.back{display:inline-block;font-style:italic;color:var(--soft);margin:4px 0 24px}
+.back:hover{color:var(--ink)}
+.pc{max-width:1000px;margin:0 auto;padding:0 max(6vw,22px) 80px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,64px);align-items:start}
+.pc .main{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0d0d0c}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:64px;aspect-ratio:4/5;padding:0;border:1px solid var(--rule);background:none;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pc h1{font-size:clamp(30px,4vw,40px)}
+.pc .price{margin:10px 0 0;font-size:22px}
+.pc .price small{font-size:16px;color:var(--soft);font-style:italic}
+.pc .status{margin:2px 0 0;color:var(--soft);font-style:italic}
+.pc .desc{margin:22px 0 0}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--rule);font-size:17px}
+.pc dt{color:var(--soft)}
+.pc dd{margin:0}
+.holdbox{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.holdbox p{margin:0 0 14px;color:var(--soft);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);font:500 17px/1 var(--body);letter-spacing:.02em;border:0;cursor:pointer}
+.btn:hover{background:#000}
+.copy{background:none;border:0;padding:0;margin-left:18px;font:italic 17px var(--body);color:var(--soft);border-bottom:1px solid var(--rule);cursor:pointer}
+.copied{font-size:16px;color:var(--soft);margin-top:10px;min-height:1em}
+.fine{margin-top:26px;padding:0;list-style:none;font-size:16px;color:var(--soft)}
+.fine li{padding:6px 0;border-top:1px solid var(--rule)}
+.pair a{border-bottom:1px solid var(--rule)}
+.stick{display:none}
+
+footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 20px 60px;line-height:1.9}
+footer a[href^="/"]{border-bottom:1px solid var(--rule)}
+@media(max-width:760px){
+  .pc{grid-template-columns:1fr}
+  body.has-stick{padding-bottom:76px}
+  .stick{display:flex;position:fixed;inset:auto 0 0 0;z-index:5;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(246,239,222,.97);border-top:1px solid var(--rule)}
+  .stick span{font-size:16px;color:var(--soft)} .stick b{color:var(--ink);font-weight:400}
+  .stick .btn{min-height:44px;padding:0 18px}
+}
+@media(max-width:560px){body{font-size:18px}.rings{gap:34px 14px}.ring .t{font-size:16px}.ring .m,.ring .ask{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.ring .im img{transition:none}}
+
+.tq{max-width:860px;margin:0 auto;padding:0 max(6vw,22px) 60px}
+.tq h1{font-size:clamp(34px,5vw,46px);text-align:center}
+.tq .in{max-width:32em;margin:18px auto clamp(36px,5vw,56px);text-align:center;color:var(--soft)}
+.tq h2{font-size:clamp(26px,3.4vw,34px);text-align:center;margin:clamp(56px,8vw,96px) 0 clamp(24px,4vw,40px)}
+.tq h3{font-size:23px}
+.tq img{width:100%;height:auto}
+.blank{display:grid;place-items:center;border:1px solid var(--rule);color:var(--soft);font-style:italic;aspect-ratio:4/5}
+.lead .blank{aspect-ratio:3/2}
+.read{max-width:34em;margin:0 auto}
+.read p{margin:8px 0 30px}
+.read .how{color:var(--soft);font-size:17px}
+.read .how a,.src a{border-bottom:1px solid var(--rule)}
+.tog{margin-bottom:clamp(36px,5vw,56px)}.tog p{margin:0 0 18px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,68px) clamp(24px,5vw,56px)}
+.set img{aspect-ratio:4/5;object-fit:cover}
+.set h3{margin-top:16px}
+.set p{margin:8px 0 0}
+.set .when{margin-top:2px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:12px 0 0;font-size:17px}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.words{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-top:1px solid var(--rule)}
+.words dt,.words dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule)}
+.words dt{padding-right:20px;font-family:var(--display);font-size:18px}
+.end{text-align:center;margin-top:56px}.set .ask{display:inline-block;margin-top:10px}
+.src{margin:56px 0 0;color:var(--soft);font-size:16px;text-align:center;line-height:1.8}
+@media(max-width:560px){.set{grid-template-columns:minmax(0,1fr)}.words{grid-template-columns:minmax(0,1fr)}.words dt{border:0;padding-bottom:0}.words dd{padding-top:2px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="col mast small"><a href="/"><img src="/img/brand/mark-ink.png" width="48" height="49" alt=""><div class="name">Mabuhay</div></a></div>
+  <div class="tq">
+    <a class="back" href="/">← Mabuhay</a>
+    <h1>Tibetan turquoise</h1>
+    <p class="in">In Tibet turquoise is worn from infancy to old age, and given as an offering.</p>
+    <figure class="lead"><img src="/img/turquoise/lead.jpg" alt="Six silver rings set with blue and green turquoise, standing on polished malachite"></figure>
+    <h2>The collection</h2>
+    <div class="read tog"><p>The stones came to us through a friend in Nepal. We are told they were passed down in Tibetan families living there. Silversmiths in Kathmandu made the rings by hand in 2024, and we were there to watch.</p><dl class="facts"><dt>Stone</dt><dd>Turquoise, oval cabochon</dd><dt>Origin</dt><dd>Mine not known</dd><dt>Treatment</dt><dd>None, as told to us</dd><dt>Setting</dt><dd>Sterling silver</dd></dl></div>
+    <div class="set"><figure id="black-matrix"><img src="/img/turquoise/black-matrix.jpg" alt="A silver ring with a rope border and open split shoulders, set with an oval stone of round blue-green turquoise patches in black matrix" loading=lazy><figcaption><h3>Turquoise in black matrix</h3><p class="when">$445 · Size 8½</p><p>Round blue-green patches in black matrix.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Turquoise%20in%20black%20matrix.">Ask about this piece</a></figcaption></figure><figure id="spiderweb"><img src="/img/turquoise/spiderweb.jpg" alt="A silver ring with beaded shoulders and a rope border, set with an oval stone of small blue-green turquoise patches in a fine dark web" loading=lazy><figcaption><h3>Spiderweb turquoise</h3><p class="when">$525 · Size 6½</p><p>A fine dark web, with one open area near the top.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Spiderweb%20turquoise.">Ask about this piece</a></figcaption></figure><figure id="blue-dark-veins"><img src="/img/turquoise/blue-dark-veins.jpg" alt="A silver ring with beaded shoulders and a rope border, set with an oval blue turquoise crossed by a few dark veins" loading=lazy><figcaption><h3>Blue turquoise with dark veins</h3><p class="when">$375 · Size 7½</p><p>Open blue, crossed by a few dark veins.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Blue%20turquoise%20with%20dark%20veins.">Ask about this piece</a></figcaption></figure><figure id="blue-tan-matrix"><img src="/img/turquoise/blue-tan-matrix.jpg" alt="A silver ring with split shoulders and a rope border, set with a rounded blue turquoise with patches of tan matrix and a few dark veins" loading=lazy><figcaption><h3>Blue turquoise with tan matrix</h3><p class="when">$395 · Size 8¼</p><p>Bright blue, with tan matrix and a few dark veins.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Blue%20turquoise%20with%20tan%20matrix.">Ask about this piece</a></figcaption></figure><figure id="green-fine-veins"><img src="/img/turquoise/green-fine-veins.jpg" alt="A silver ring with beaded shoulders and a rope border, set with an oval pale green turquoise covered in fine brown veins" loading=lazy><figcaption><h3>Green turquoise with fine veins</h3><p class="when">$389 · Size 6½</p><p>Pale green with fine brown veins, and a golden-brown patch at the lower edge.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Green%20turquoise%20with%20fine%20veins.">Ask about this piece</a></figcaption></figure><figure id="green-dark-matrix"><img src="/img/turquoise/green-dark-matrix.jpg" alt="A silver ring with split shoulders and a rope border, set with an oval stone of green and blue-green turquoise patches in wide dark brown matrix" loading=lazy><figcaption><h3>Green turquoise in dark matrix</h3><p class="when">$345 · Size 6½</p><p>Green and blue-green in dark brown matrix, with rust-colored edges. A fine dark vein crosses the center.</p><a class="ask" href="sms:+19709011618?&amp;body=Hi%2C%20I%20am%20asking%20about%20the%20Green%20turquoise%20in%20dark%20matrix.">Ask about this piece</a></figcaption></figure></div>
+    <p class="end"><a href="/policies/">Free insured shipping in the US. Returns within 14 days.</a></p>
+    
+    <h2>In Tibet</h2>
+    <div class="read"><h3>The soul stone</h3><p>Tibetans call turquoise yu. A piece worn to hold the la, the soul or life force, is a layu. In a ritual to call back a strayed soul, the priest ties it around the person&#x27;s neck.</p><h3>Worn and given</h3><p>Children are often given one early, sometimes a single bead. It is set in rings, hair ornaments and the amulet cases called ga&#x27;u.</p><h3>Where it came from</h3><p>Older accounts name sources in western and eastern Tibet, but no major deposit there has been proven. Turquoise came by trade, probably since at least the 11th century: the finest blue is thought to be Persian or Afghan, and much of the rest came from Hubei in China. The name usually means a stone traded and worn in Tibet.</p><p class="how"><a href="https://collections.vam.ac.uk/item/O67230/headdress-perak">The Victoria and Albert Museum in London has a woman&#x27;s headdress from western Tibet, covered in turquoise and coral.</a></p></div>
+    <h2>What the words mean</h2>
+    <dl class="words"><dt>Natural</dt><dd>Cut and polished, with nothing added.</dd><dt>Waxed or oiled</dt><dd>Wax or oil rubbed in to deepen the color. This counts as a treatment.</dd><dt>Stabilized</dt><dd>Clear resin forced in to harden the stone. The color usually darkens.</dd><dt>Dyed</dt><dd>Pigment added to deepen the blue or draw in a matrix.</dd><dt>Matrix</dt><dd>Brown or black veins left by the rock the turquoise grew in. Tibetans have prized a clear robin&#x27;s-egg blue without it. Others look for the web.</dd><dt>Spiderweb</dt><dd>Small patches of turquoise with fine matrix between them, like a web.</dd></dl>
+    <h2>Wearing it</h2>
+    <div class="read"><p>Turquoise is soft and porous. Skin oil, perfume and cosmetics can change its color over the years, and an untreated stone may move from blue toward green. In Tibet that change was read as part of the life of the stone and its wearer.</p><p>Put it on last and take it off before washing up. Clean it with warm, soapy water and a soft cloth. Keep it from high heat, steam and ultrasonic cleaners.</p></div>
+    <p class="end"><a class="ask" href="sms:+19709011618">Ask about a piece</a><br><span class="nw">970-901-1618</span></p>
+    <p class="src">Sources<br><a href="https://www.tibetarchaeology.com/?p=1540">John Vincent Bellezza and others, Tibet Archaeology, August 2013</a><br><a href="https://elpalacio.org/2014/06/layu-resplendent-turquoise-on-the-roof-of-the-world/">El Palacio, Museum of New Mexico, 2014</a><br><a href="https://tskies.com/pages/guide-mine-tibetan">Joe Dan Lowry, Turquoise, 2010, quoted in the T.Skies guide to Tibetan turquoise</a><br><a href="https://www.doi.gov/sites/doi.gov/files/uploads/iacb_turquoise_tri_fold_2018_web.pdf">Indian Arts and Crafts Board, on turquoise treatments</a><br><a href="https://www.gia.edu/gem-care/turquoise-care-cleaning">Gemological Institute of America, on care</a></p>
+  </div>
+</main>
+<footer>
+  Mabuhay Gallery · 404 Elk Avenue, Crested Butte, Colorado 81224<br>
+  Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">970-901-1618</a><br>
+  <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
+  <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
+</footer>
+</body>
+</html>

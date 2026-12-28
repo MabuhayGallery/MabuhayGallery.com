@@ -507,7 +507,7 @@ def main():
     (ROOT / "antiques" / "index.html").write_text(antiques_page(style, json.loads((ROOT / "antiques.json").read_text())))
     (ROOT / "feed.xml").write_text(feed(pieces))
     today = datetime.date.today().isoformat()
-    urls = [f"{SITE}/", f"{SITE}/antiques/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
+    urls = [f"{SITE}/", f"{SITE}/turquoise/", f"{SITE}/antiques/", f"{SITE}/about/", f"{SITE}/policies/", f"{SITE}/privacy/"] + [url_of(p) for p in pieces]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
