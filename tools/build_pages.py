@@ -5,6 +5,8 @@ Run from the site folder after any change to pieces.json:
     python3 tools/build_pages.py
 
 It writes:
+  index.html             only the parts between the <!--head--> and <!--rings-->
+                         markers; edit everything else in index.html by hand
   rings/<id>/index.html  one page per ring, readable without JavaScript,
                          with product data (price, availability, returns)
   antiques/index.html    the antiques page, from antiques.json
@@ -173,7 +175,7 @@ def page(p, by_id, style):
       </div>
       <div>
         <h1>{esc(p['name'])}</h1>
-        <p class="price">{"Sold" if sold else f"{money(p['price'])} <small>plus sales tax</small>"}</p>
+        <p class="price">{"Sold" if sold else f"{money(p['price'])} <small>sales tax in Colorado only</small>"}</p>
         <p class="status">{"On hold" if hold else "Sold" if sold else "One of one"}</p>
         <p class="desc">{esc(p['description'])}</p>
         <dl>{row("Size", p.get("size"))}{row("Stone", p.get("stone"))}{row("Accents", p.get("accents"))}{row("Setting", p.get("setting"))}{row("Designer", p.get("designer"))}</dl>
@@ -444,10 +446,47 @@ def antiques_page(style, a):
 """
 
 
+def home_page(src, pieces):
+    """Fill the home page's generated parts, so the rings are in the page itself
+    and can be read by search engines and AI assistants that don't run scripts."""
+    avail = [p for p in pieces if p["status"] != "sold"]
+    sold = [p for p in pieces if p["status"] == "sold"]
+
+    def card(p, eager):
+        gone, hold = p["status"] == "sold", p["status"] == "hold"
+        link = f"rings/{esc(p['id'])}/"
+        ask = "" if gone else '<span class="ask tag">On hold</span>' if hold else f'<a class="ask" href="{esc(sms_link(hold_msg(p)))}">Text to hold</a>'
+        return f"""<div class="ring{' sold' if gone else ''}" id="ring-{esc(p['id'])}">
+    <a class="im" href="{link}"><img src="{esc(p['photos'][0])}" alt="{esc(p['name'])} ring"{'' if eager else ' loading="lazy"'}></a>
+    <a class="t" href="{link}">{esc(p['name'])}</a>
+    <div class="m"><span>Size {esc(p['size'])}</span><b>{"Sold" if gone else money(p['price'])}</b></div>
+    {ask}
+  </div>"""
+
+    past = f"""<div class="hd" style="margin:72px 0 40px"><h2>Past rings</h2></div><div class="rings">{"".join(card(p, False) for p in sold)}</div>""" if sold else ""
+    count = f"{len(avail)} ring{'' if len(avail) == 1 else 's'} by Gigs, each made once."
+    rings = f"""<section class="col drop" id="rings">
+      <div class="hd"><h2>Signature rings</h2><p>{count}</p></div>
+      <div class="rings">{"".join(card(p, i < 2) for i, p in enumerate(avail))}</div>
+      {past}
+    </section>"""
+    names = ", ".join(p["name"].replace(" & ", " and ") for p in avail[:4])
+    head = f"""<title>Mabuhay Gallery · Signature rings, minerals and antiques · Crested Butte</title>
+<meta name="description" content="{esc(f'Rings by Gigs, each made once: {names} and more. Mabuhay Gallery, 404 Elk Avenue, Crested Butte, Colorado. Rings ship free in the US.')}">
+<script type="application/ld+json">{json.dumps(BUSINESS, ensure_ascii=False)}</script>"""
+    for name, new in (("head", head), ("rings", rings)):
+        src, n = re.subn(f"<!--{name}-->.*?<!--/{name}-->", lambda m: f"<!--{name}-->{new}<!--/{name}-->", src, flags=re.S)
+        if n != 1:
+            raise SystemExit(f"index.html: expected one {name} marker pair, found {n}")
+    return src
+
+
 def main():
     pieces = json.loads((ROOT / "pieces.json").read_text())
     by_id = {p["id"]: p for p in pieces}
     style = re.search(r"<style>(.*?)</style>", (ROOT / "index.html").read_text(), re.S).group(1)
+    index = ROOT / "index.html"
+    index.write_text(home_page(index.read_text(), pieces))
     out = ROOT / "rings"
     keep = set()
     for p in pieces:
