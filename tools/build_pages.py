@@ -42,7 +42,8 @@ FOOTER = f"""<footer>
   Open daily, 11 to 7 · <a class="nw" href="tel:+19709011618">{PHONE}</a><br>
   <a class="nw" href="mailto:contact@mabuhaygallery.com">contact@mabuhaygallery.com</a><br>
   <a href="/about/">About</a> · <a href="/policies/">Shipping and returns</a> · <a href="/privacy/">Privacy</a>
-</footer>"""
+</footer>
+<script src="/visits.js" defer></script>"""
 
 esc = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 money = lambda n: "${:,}".format(int(n))
@@ -369,7 +370,7 @@ def privacy_page(style):
         ("Payments", "Card payments are handled by Square. We never see or keep your full card number."),
         ("How we use it", "To answer you, complete and ship your order, and handle a return. If you sign up for our letters, to send them; every letter has a way to stop them."),
         ("Who sees it", "Square (payments and invoices) and the US Postal Service or our label service (shipping). We never sell or trade your details."),
-        ("This site", "No ads, no tracking cookies and no accounts."),
+        ("This site", "No ads, no tracking cookies and no accounts. We count visits with GoatCounter: the page, the site that sent you, the type of browser and the country. It doesn't tell us who you are."),
         ("Your choice", "Ask us to show or delete what we hold about you at contact@mabuhaygallery.com or 970-901-1618."),
     ]
     inner = "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows) + "</dl>"
