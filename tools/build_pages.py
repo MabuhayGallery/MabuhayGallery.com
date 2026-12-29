@@ -464,7 +464,9 @@ def home_page(src, pieces):
   </div>"""
 
     past = f"""<div class="hd" style="margin:72px 0 40px"><h2>Past rings</h2></div><div class="rings">{"".join(card(p, False) for p in sold)}</div>""" if sold else ""
-    count = f"{len(avail)} ring{'' if len(avail) == 1 else 's'} by Gigs, each made once."
+    words = "None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    n = words[len(avail)] if len(avail) < len(words) else len(avail)
+    count = f"{n} from our collection of rings by Gigs, each made once." if avail else "Rings by Gigs, each made once."
     rings = f"""<section class="col drop" id="rings">
       <div class="hd"><h2>Signature rings</h2><p>{count}</p></div>
       <div class="rings">{"".join(card(p, i < 2) for i, p in enumerate(avail))}</div>
