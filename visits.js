@@ -10,10 +10,15 @@
   } catch (e) {}
   if (!ACCOUNT || navigator.webdriver || !/(^|\.)mabuhaygallery\.com$/.test(location.hostname)) return;
 
+  // The business card opens /?from=card. The counter only reads "ref", so pass it on as business-card.
+  // ?from=card-test is for our own checks and shows as business-card-test.
+  var card = /[?&]from=(card(?:-test)?)(?:&|$)/.exec(location.search);
+  var query = card ? "?ref=business-" + card[1] : location.search;
+
   function send(path, title, event) {
     var q = "?p=" + encodeURIComponent(path) + "&t=" + encodeURIComponent(title) +
       "&r=" + encodeURIComponent(event ? "" : document.referrer) + "&s=" + screen.width +
-      "&q=" + encodeURIComponent(event ? "" : location.search) + (event ? "&e=true" : "") +
+      "&q=" + encodeURIComponent(event ? "" : query) + (event ? "&e=true" : "") +
       "&rnd=" + Math.random().toString(36).slice(2, 7);
     var url = "https://" + ACCOUNT + ".goatcounter.com/count" + q;
     if (!navigator.sendBeacon || !navigator.sendBeacon(url)) new Image().src = url;
