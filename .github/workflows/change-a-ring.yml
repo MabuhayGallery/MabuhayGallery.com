@@ -1,0 +1,43 @@
+# A form Jade can fill in from his phone. No AI. Everything typed here is public:
+# never type a customer's name.
+name: Change a ring
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What changes
+        type: choice
+        options: [sold, hold, available, price, buy link, words]
+        required: true
+      ring:
+        description: Ring name, such as ametrine
+        required: true
+      value:
+        description: New price, Square link or words (leave empty for sold and hold)
+        required: false
+permissions:
+  contents: write
+concurrency: shop
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the change
+        env:
+          WHAT: ${{ inputs.what }}
+          RING: ${{ inputs.ring }}
+          VALUE: ${{ inputs.value }}
+        run: |
+          set -o pipefail
+          python3 tools/shop.py change | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild the pages
+        run: python3 tools/build_pages.py
+      - name: Publish
+        run: |
+          git add -A pieces.json index.html rings turquoise antiques policies about privacy feed.xml sitemap.xml robots.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Mabuhay phone"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Change a ring from the phone"
+          git push

@@ -1,0 +1,68 @@
+# A form for a new ring. Upload the photo to the img folder first. No AI.
+name: Add a ring
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: Name, such as Blue Opal
+        required: true
+      price:
+        description: Price in dollars
+        required: true
+      size:
+        description: Ring size, such as 7½
+        required: true
+      stone:
+        description: Stone and cut, from you or the tag
+        required: true
+      setting:
+        description: Setting, such as Sterling silver, 18k gold plating
+        required: true
+      description:
+        description: One or two plain sentences
+        required: true
+      photo:
+        description: Photo name in the img folder, such as IMG_9021.jpeg
+        required: true
+      accents:
+        description: Accent stones, if any
+        required: false
+      short:
+        description: A few words under the name on the home page
+        required: false
+      buy:
+        description: Square link, if you have one
+        required: false
+permissions:
+  contents: write
+concurrency: shop
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow pillow-heif
+      - name: Add the ring
+        env:
+          NAME: ${{ inputs.name }}
+          PRICE: ${{ inputs.price }}
+          SIZE: ${{ inputs.size }}
+          STONE: ${{ inputs.stone }}
+          SETTING: ${{ inputs.setting }}
+          DESCRIPTION: ${{ inputs.description }}
+          PHOTO: ${{ inputs.photo }}
+          ACCENTS: ${{ inputs.accents }}
+          SHORT: ${{ inputs.short }}
+          BUY: ${{ inputs.buy }}
+        run: |
+          set -o pipefail
+          python3 tools/shop.py add | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rebuild the pages
+        run: python3 tools/build_pages.py
+      - name: Publish
+        run: |
+          git add -A pieces.json img index.html rings turquoise antiques policies about privacy feed.xml sitemap.xml robots.txt
+          git config user.name "Mabuhay phone"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add a ring from the phone"
+          git push
